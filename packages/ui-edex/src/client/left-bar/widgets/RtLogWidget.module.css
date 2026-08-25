@@ -1,0 +1,41 @@
+/* RT-LOG widget: rolling timestamped event log. */
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.line {
+  display: flex;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.time {
+  color: var(--edex-dim);
+  flex: none;
+}
+
+.tag {
+  flex: none;
+  width: 26px;
+  color: var(--edex-green);
+  text-shadow: 0 0 4px color-mix(in srgb, var(--edex-green) 45%, transparent);
+}
+
+.line[data-tag='BIO'] .tag,
+.line[data-tag='NET'] .tag {
+  color: var(--edex-cyan);
+}
+
+.text {
+  color: var(--edex-green);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
