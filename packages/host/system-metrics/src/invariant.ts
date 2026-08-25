@@ -1,10 +1,10 @@
-/** Package-owned invariant companion. @module @danielng23/dsh-host-system-metrics/invariant */
+/** Package-owned invariant companion. @module @danielng23/dsh-jarvis-host-system-metrics/invariant */
 
 /* jscpd:ignore-start */
 import type { Context } from '@deepseek-ai/cordis'
 import type { InvariantInstaller } from '@deepseek-ai/dsh-invariants'
 
-const PACKAGE_NAME = '@danielng23/dsh-host-system-metrics'
+const PACKAGE_NAME = '@danielng23/dsh-jarvis-host-system-metrics'
 
 /** Cordis companion plugin name. */
 export const name = 'host-system-metrics-invariant'

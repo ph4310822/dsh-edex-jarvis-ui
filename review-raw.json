@@ -1,0 +1,177 @@
+{
+  "url": "http://127.0.0.1:3084/",
+  "shellPresent": true,
+  "timedOut": false,
+  "pageTitle": "DSH Local Build",
+  "errors": [],
+  "computedStyles": {
+    "--edex-green": "#1ac7e2",
+    "--edex-border": "#185058",
+    "--edex-panel-2": "#071112",
+    "--dsw-alias-label-primary": "#1ac7e2",
+    "--dsw-alias-border-l1": "#185058",
+    "bodyBackground": "rgb(0, 0, 0)",
+    "shellPresent": true,
+    "shellDisplay": "block",
+    "shellBg": "rgba(0, 0, 0, 0)",
+    "panels": {
+      "left": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "right": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "bottom": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "top": {
+        "borderWidth": "0px 0px 1px",
+        "borderStyle": "none none solid",
+        "borderColor": "rgb(26, 199, 226) rgb(26, 199, 226) rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886275 / 0.25) 0px 0px 8px 0px",
+        "backgroundColor": "rgb(3, 4, 11)",
+        "margin": "0px"
+      }
+    },
+    "widgets": {
+      "info": {
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886274 / 0.2) 0px 0px 8px 0px, color(srgb 0.101961 0.780392 0.886275 / 0.06) 0px 0px 6px 0px inset",
+        "backgroundColor": "rgb(7, 17, 18)",
+        "margin": "5px 8px"
+      },
+      "cpu": {
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886274 / 0.2) 0px 0px 8px 0px, color(srgb 0.101961 0.780392 0.886275 / 0.06) 0px 0px 6px 0px inset",
+        "backgroundColor": "rgb(7, 17, 18)",
+        "margin": "5px 8px"
+      },
+      "processes": {
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886274 / 0.2) 0px 0px 8px 0px, color(srgb 0.101961 0.780392 0.886275 / 0.06) 0px 0px 6px 0px inset",
+        "backgroundColor": "rgb(7, 17, 18)",
+        "margin": "5px 8px"
+      },
+      "network-status": {
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886274 / 0.2) 0px 0px 8px 0px, color(srgb 0.101961 0.780392 0.886275 / 0.06) 0px 0px 6px 0px inset",
+        "backgroundColor": "rgb(7, 17, 18)",
+        "margin": "5px 8px"
+      },
+      "radar": {
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886274 / 0.2) 0px 0px 8px 0px, color(srgb 0.101961 0.780392 0.886275 / 0.06) 0px 0px 6px 0px inset",
+        "backgroundColor": "rgb(7, 17, 18)",
+        "margin": "5px 8px"
+      },
+      "traffic": {
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(24, 80, 88)",
+        "borderRadius": "0px",
+        "boxShadow": "color(srgb 0.101961 0.780392 0.886274 / 0.2) 0px 0px 8px 0px, color(srgb 0.101961 0.780392 0.886275 / 0.06) 0px 0px 6px 0px inset",
+        "backgroundColor": "rgb(7, 17, 18)",
+        "margin": "5px 8px"
+      },
+      "files": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "preview": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "terminal": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "center": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(26, 199, 226)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      }
+    },
+    "workspace": {
+      "sidebar": true,
+      "conversation": true,
+      "composer": true,
+      "center": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "margin": "0px",
+        "visibility": "visible"
+      }
+    },
+    "workspacePresent": true,
+    "worldViewGone": true,
+    "widgetIds": [
+      "info",
+      "cpu",
+      "processes",
+      "network-status",
+      "radar",
+      "traffic",
+      "files",
+      "preview",
+      "terminal",
+      "center"
+    ]
+  },
+  "workspacePresent": true,
+  "screenshot": "/Users/daniel/workspace/dsh-edex-jarvis-ui/review-shot.png",
+  "probedAt": "2026-08-25T06:40:31.275Z"
+}
