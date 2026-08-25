@@ -1,15 +1,28 @@
-/* Shared widget section chrome: the card with an optional amber heading,
-   plus layout variants used by the shell bars' widget registries. Widgets
-   tile without divider lines between them. */
+/* Shared widget section chrome: the card with the optional accent heading,
+   plus layout variants used by the shell bars' widget registries.
+
+   JARVIS variant — borderFeatures.cards: every widget card is a FULL 1px
+   cyan rectangle (#1a6670) with 0px corner radius and a subtle glow, floating
+   with visible gaps over the near-black canvas (the panel cells stay bare).
+   The title reads in the primary accent, not amber. */
 
 .section {
   padding: 10px 12px;
+  /* Full 1px rectangle card frame + floating-card gap (borderFeatures.cards). */
+  border: 1px solid var(--edex-border);
+  border-radius: 0;
+  background: var(--edex-panel-2);
+  margin: 5px 8px;
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--edex-green) 20%, transparent),
+    inset 0 0 6px color-mix(in srgb, var(--edex-green) 6%, transparent);
 }
 
 .title {
-  color: var(--edex-amber);
+  color: var(--edex-green);
   letter-spacing: 2px;
   margin-bottom: 6px;
+  text-shadow: 0 0 6px color-mix(in srgb, var(--edex-green) 45%, transparent);
 }
 
 /* Flex-fill the bar's leftover height (screen − other sections). */
@@ -26,8 +39,24 @@
 }
 
 /* Zero the chrome padding so the widget body owns all inner spacing
-   (full-bleed bottom widgets like the file list and terminal). */
+   (full-bleed bottom widgets like the file list and terminal). The bottom
+   strip is a bare terminal surface in this variant — no per-card frame. */
 .bleed {
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* The CENTER slot hosts the ORIGINAL DSH workspace — it must stay
+   transparent and chrome-free, or the card frame paints over the
+   sidebar/conversation/composer. Mandatory for every variant. */
+.section[data-widget='center'] {
+  border: none;
+  background: transparent;
+  margin: 0;
+  box-shadow: none;
   padding: 0;
 }
 
