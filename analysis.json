@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "filename": "jarvis-dashboard-ui-xqnrnbw1.sites.blink.new-1769625636049.webp",
+    "slug": "jarvis-dashboard",
+    "source": "vision",
+    "width": 1400,
+    "height": 1050,
+    "analyzedAt": "2026-08-25T12:58:00.000Z"
+  },
+  "theme": {
+    "background": "#03040b",
+    "panelTone": "#051118",
+    "primaryAccent": "#1ac7e2",
+    "secondaryAccent": "#0b6b7a",
+    "textPrimary": "#d4f7ff",
+    "textSecondary": "#5a8993",
+    "semanticColors": {
+      "success": "#2ee6a6",
+      "warn": "#f4d35e",
+      "error": "#ff5b6b",
+      "info": "#1ac7e2"
+    },
+    "glowColor": "#1ac7e2"
+  },
+  "borderFeatures": {
+    "frame": {
+      "presence": "none",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#1a6670",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#1ac7e2", "blurPx": 4, "intensity": "subtle" },
+      "notes": "Panels recede into near-black canvas (#03040b). No column-level border — the panel cells are the canvas, not framed boxes."
+    },
+    "cards": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#1a6670",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#1ac7e2", "blurPx": 3, "intensity": "subtle" },
+      "notes": "Every widget card is a FULL 1px cyan rectangle (not corner-brackets-only), sharp 0px corners, with subtle HUD corner accent. Cards float with gaps over the near-black canvas. Card fill is #051118."
+    },
+    "dividers": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#124852",
+      "cornerRadiusPx": 0,
+      "glow": null,
+      "notes": "Low-contrast 1px separators inside cards."
+    },
+    "inputs": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#1a6670",
+      "cornerRadiusPx": 999,
+      "glow": { "color": "#1ac7e2", "blurPx": 4, "intensity": "subtle" },
+      "notes": "AWAITING COMMAND capsule pill: dark rounded capsule, 1px cyan border, soft outer glow."
+    },
+    "activeIndicators": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#1ac7e2",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#1ac7e2", "blurPx": 6, "intensity": "moderate" },
+      "notes": "Cyan glow on active elements (CORE ACTIVE ring, progress tips, status dots)."
+    }
+  },
+  "layout": {
+    "regions": [
+      { "name": "topBar", "description": "Thin full-width header: JARVIS brand left, SYSTEM STATUS/OPTIMAL + LOCAL TIME centered, utility icons right" },
+      { "name": "leftBar", "description": "3 floating cards: VITAL SIGNS (top), RT-MONITOR (middle), UP-LINK (bottom)" },
+      { "name": "rightBar", "description": "3 floating cards: POWER CORE / DEFENSE SYSTEMS (top), RT-LOG (middle), terminal (bottom)" },
+      { "name": "center", "description": "Workspace region hosting large RADAR scan disc + CORE ACTIVE core module; AWAITING COMMAND pill at bottom" },
+      { "name": "bottomBar", "description": "eDEX bottom widgets; terminal restyled as JARVIS console" }
+    ]
+  },
+  "keyElements": [
+    { "type": "radar", "description": "Large circular scan disc: dashed outer ring, 2-3 thin solid concentric rings, crosshair, diagonal radial guide lines, center CORE ACTIVE core module ringed by small square status indicators; cyan glow, holographic", "region": "center" },
+    { "type": "brand", "description": "JARVIS brand label at top-left with subtitle", "region": "topBar" },
+    { "type": "status", "description": "SYSTEM STATUS / OPTIMAL and LOCAL TIME readout at top center", "region": "topBar" },
+    { "type": "command-pill", "description": "AWAITING COMMAND... capsule pill at bottom center with mic icon and waveform bars", "region": "center" }
+  ],
+  "widgets": {
+    "reference": [
+      { "name": "VITAL SIGNS", "type": "vitals", "region": "leftColumnTop", "description": "Heart Rate 72 BPM + ECG pulse line, horizontal bar chart, Body Temp 98.6F, Neural Link ACTIVE" },
+      { "name": "RT-MONITOR", "type": "gauges", "region": "leftColumnMid", "description": "3 labeled progress rows: CPU Load, Memory, Storage, each with icon, value, horizontal bar" },
+      { "name": "UP-LINK", "type": "signal", "region": "leftColumnBottom", "description": "Circular signal/antenna badge, SIGNAL ENCRYPTED label, STAR-SAT-4 uplink" },
+      { "name": "POWER CORE", "type": "power", "region": "rightColumnTop", "description": "POWER CORE 98%, STRUCTURAL 100% values + DEFENSE SYSTEMS grid of 4 icon buttons" },
+      { "name": "RT-LOG", "type": "log", "region": "rightColumnMid", "description": "Timestamped system log lines (SYSTEM INTEGRITY CHECK COMPLETE, BIO-SYNC 98.4%, DEFENSE PERIMETER ACTIVE)" },
+      { "name": "TERMINAL", "type": "terminal", "region": "rightColumnBottom", "description": "Command console: `>_ jarvis --analyze --current-environment` prompt with italic analysis output" },
+      { "name": "RADAR", "type": "radar", "region": "center", "description": "Circular scan disc: dashed outer ring, concentric rings, crosshair, CORE ACTIVE core module" }
+    ],
+    "matches": [
+      { "reference": "VITAL SIGNS", "slot": "info", "match": "partial", "note": "Left-top status card; eDEX info slot becomes vitals-style status card (live clock/specs + sample bio readouts)" },
+      { "reference": "RT-MONITOR", "slot": "cpu", "match": "high", "note": "Labeled CPU/Memory/Storage progress bars ↔ eDEX cpu gauges; same live panel data" },
+      { "reference": "RT-LOG", "slot": "processes", "match": "high", "note": "Timestamped log list ↔ eDEX processes list" },
+      { "reference": "POWER CORE", "slot": "network-status", "match": "partial", "note": "Status values + indicator grid ↔ eDEX network-status status blocks" },
+      { "reference": "TERMINAL", "slot": "terminal", "match": "high", "note": "Command console ↔ eDEX bottom terminal; restyle prompt/output" },
+      { "reference": "UP-LINK", "slot": null, "match": null, "note": "No eDEX counterpart; not chosen as featured" },
+      { "reference": "RADAR", "slot": null, "match": null, "note": "No eDEX counterpart — chosen as featured widget" }
+    ],
+    "featured": {
+      "reference": "RADAR",
+      "name": "RADAR",
+      "slot": "globe",
+      "note": "Circular scan disc with dashed outer ring, concentric rings, crosshair, CORE ACTIVE core module — replaces WORLD VIEW globe slot in RightBar.tsx"
+    }
+  }
+}
