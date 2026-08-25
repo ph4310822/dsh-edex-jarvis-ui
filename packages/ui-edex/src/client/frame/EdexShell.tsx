@@ -13,7 +13,7 @@
  * pins it to the center region with inline styles. Every change is restored
  * on dispose, so unloading this plugin restores the stock layout exactly.
  */
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots'
 import type { SessionListState, WorkspaceListState } from '@deepseek-ai/dsh-client-runtime/client'
@@ -40,12 +40,27 @@ export const CENTER_LEFT = '17vw'
 export const CENTER_RIGHT = '21.25vw'
 export const CENTER_BOTTOM = '36vh'
 
-/** The top panel is empty, so it takes no space. Raise to give it height. */
-export const TOP_BAR_HEIGHT = '0px'
+/** The top panel height: the JARVIS header strip. */
+export const TOP_BAR_HEIGHT = '40px'
 
 /** Placeholder body for the center widget slot (WidgetSection renders children, never the Component). */
 function CenterPlaceholder(): null {
   return null
+}
+
+/** Live HH:MM:SS clock for the JARVIS header's LOCAL TIME readout. */
+function TopClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000)
+    return () => { clearInterval(timer) }
+  }, [])
+  const pad = (value: number): string => String(value).padStart(2, '0')
+  return (
+    <span className={css.topTimeValue}>
+      {pad(now.getHours())}:{pad(now.getMinutes())}:{pad(now.getSeconds())}
+    </span>
+  )
 }
 
 /**
@@ -285,9 +300,20 @@ export function EdexShell({
       <aside className={css.rightBar}>
         <RightBar useNetwork={useNetwork} color={themeColor} />
       </aside>
-      {/* Empty top panel: overlays the shell's top edge above every other
-          layer (highest z-index). Click-through until it hosts content. */}
-      <section className={css.topPanel} aria-hidden="true" data-testid="edex-top-panel" />
+      {/* JARVIS header strip: brand at left, SYSTEM STATUS + LOCAL TIME
+          centered, overlaying the shell's top edge above every other layer. */}
+      <section className={css.topPanel} data-testid="edex-top-panel">
+        <div className={css.topBrand}><span className={css.topBrandName}>JARVIS</span><span className={css.topBrandSub}>AUTOMATED SYSTEM</span></div>
+        <div className={css.topStatus}>
+          <span className={css.topStatusDot} />
+          <span className={css.topStatusText}>SYSTEM STATUS</span>
+          <span className={css.topStatusOk}>OPTIMAL</span>
+        </div>
+        <div className={css.topTime}>
+          <span className={css.topTimeKey}>LOCAL TIME</span>
+          <TopClock />
+        </div>
+      </section>
       <section className={css.bottomBar}>
         <BottomBar
           useFiles={useFiles}

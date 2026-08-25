@@ -12,21 +12,19 @@
      is click-through everywhere except the panel cells below. */
   pointer-events: none;
 
-  --edex-bg: #000000;
-  --edex-panel: #000000;
-  --edex-panel-2: #05120a;
-  --edex-border: #155c31;
-  --edex-green: #46f282;
-  --edex-dim: #2eae5c;
-  --edex-amber: #e6c85c;
-  --edex-red: #e65a5a;
-  --edex-cyan: #5ad1e0;
+  --edex-bg: #03040b;
+  --edex-panel: #03040b;
+  --edex-panel-2: #051118;
+  --edex-border: #1a6670;
+  --edex-green: #1ac7e2;
+  --edex-dim: #0b6b7a;
+  --edex-amber: #f4d35e;
+  --edex-red: #ff5b6b;
+  --edex-cyan: #1ac7e2;
   --edex-font: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, Menlo, monospace;
 
-  /* The top panel is empty, so it takes no space: the bars and center region
-     tile from the very top edge. Raise this to give the panel a height again
-     when it hosts content. */
-  --edex-topbar-h: 0px;
+  /* Thin JARVIS header strip: brand + system status + local time. */
+  --edex-topbar-h: 40px;
 
   font-family: var(--edex-font);
   color: var(--edex-green);
@@ -76,9 +74,10 @@
   overflow: hidden;
 }
 
-/* The empty top panel: a full-width strip overlaying the shell's top edge
-   above every other layer (left/right bars and the center region start below
-   it). Click-through until it hosts interactive content. */
+/* The JARVIS header strip: a full-width top bar overlaying the shell's top
+   edge above every other layer (left/right bars and the center region start
+   below it). Thin cyan 1px bottom rule; the header is informational and
+   click-through. */
 .topPanel {
   position: absolute;
   left: 0;
@@ -88,6 +87,81 @@
   z-index: 40;
   pointer-events: none;
   background: var(--edex-panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--edex-border);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--edex-green) 25%, transparent);
+  box-sizing: border-box;
+}
+
+/* JARVIS brand block at the header's left. */
+.topBrand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.topBrandName {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--edex-green);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--edex-green) 60%, transparent);
+}
+
+.topBrandSub {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--edex-dim);
+}
+
+/* SYSTEM STATUS / OPTIMAL readout, centered. */
+.topStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topStatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--edex-green);
+  box-shadow: 0 0 6px var(--edex-green);
+}
+
+.topStatusText {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--edex-dim);
+}
+
+.topStatusOk {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--edex-green);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--edex-green) 55%, transparent);
+}
+
+/* LOCAL TIME readout at the header's right. */
+.topTime {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.topTimeKey {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--edex-dim);
+}
+
+.topTimeValue {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--edex-green);
 }
 
 /* Faint CRT scanline texture on the panel cells only. */
