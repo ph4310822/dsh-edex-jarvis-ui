@@ -16,8 +16,8 @@ export const EDEX_SETTINGS_NAMESPACE = 'ui-edex'
 /** Field carrying the selected theme color. */
 export const THEME_COLOR_FIELD = 'themeColor'
 
-/** The default theme color — the classic terminal green. */
-export const DEFAULT_THEME_COLOR = '#46f282'
+/** The default theme color — the JARVIS electric cyan. */
+export const DEFAULT_THEME_COLOR = '#1ac7e2'
 
 /** Durable theme-color section shared by the Host schema and the browser scope. */
 export interface EdexSettings {
@@ -42,7 +42,7 @@ export interface ThemeColorPreset {
 
 /** Preset swatches offered in the Theme Color settings row. */
 export const THEME_COLOR_PRESETS: readonly ThemeColorPreset[] = Object.freeze([
-  { id: 'terminal', labelKey: 'edex.preset.terminal', color: '#46f282' },
+  { id: 'jarvis', labelKey: 'edex.preset.analyzed', color: '#1ac7e2' },
   { id: 'amber', labelKey: 'edex.preset.amber', color: '#e6c85c' },
   { id: 'cyan', labelKey: 'edex.preset.cyan', color: '#5ad1e0' },
   { id: 'violet', labelKey: 'edex.preset.violet', color: '#c792ea' },
@@ -51,9 +51,9 @@ export const THEME_COLOR_PRESETS: readonly ThemeColorPreset[] = Object.freeze([
 
 /** The semantic accents that stay fixed across theme colors. */
 export const FIXED_ACCENTS = Object.freeze({
-  amber: '#e6c85c',
-  red: '#e65a5a',
-  cyan: '#5ad1e0',
+  amber: '#f4d35e',
+  red: '#ff5b6b',
+  cyan: '#1ac7e2',
 })
 
 /** The full eDEX palette derived from one accent color. */
