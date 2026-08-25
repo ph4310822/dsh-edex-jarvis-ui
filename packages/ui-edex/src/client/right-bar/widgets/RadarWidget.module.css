@@ -1,0 +1,65 @@
+/* RADAR widget: circular scan disc (dashed outer ring, concentric rings,
+   crosshair, guides, CORE ACTIVE core) with a rotating conic sweep. The
+   disc is a 1:1 square so the sweep's `transform-origin: center` matches the
+   disc center (Animation Verification B: symmetric bounding box). */
+
+.radar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.disc {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 240px;
+  color: var(--radar-accent, var(--edex-green));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--radar-accent, var(--edex-green)) 40%, transparent));
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The rotating sweep: a full-size square overlay with a conic gradient
+   wedge, spinning about the disc's own center. */
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 300deg,
+    color-mix(in srgb, var(--radar-accent, var(--edex-green)) 30%, transparent) 335deg,
+    color-mix(in srgb, var(--radar-accent, var(--edex-green)) 70%, transparent) 345deg,
+    transparent 360deg
+  );
+  animation: radar-sweep 6s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.foot {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  border-top: 1px solid var(--edex-border);
+  padding-top: 6px;
+  color: var(--edex-dim);
+}
+
+.footValue {
+  color: var(--edex-green);
+  text-shadow: 0 0 5px color-mix(in srgb, var(--edex-green) 45%, transparent);
+}
