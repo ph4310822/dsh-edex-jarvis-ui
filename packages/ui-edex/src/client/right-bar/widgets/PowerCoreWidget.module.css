@@ -1,0 +1,139 @@
+/* POWER CORE / DEFENSE SYSTEMS widget: core/structural gauges, signal bar,
+   defense toggle grid. */
+
+.power {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.powerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.powerHead {
+  display: flex;
+  justify-content: space-between;
+}
+
+.powerLabel {
+  color: var(--edex-dim);
+  letter-spacing: 1px;
+}
+
+.powerValue {
+  color: var(--edex-green);
+  text-shadow: 0 0 5px color-mix(in srgb, var(--edex-green) 45%, transparent);
+}
+
+.powerTrack {
+  height: 8px;
+  background: color-mix(in srgb, var(--edex-border) 50%, transparent);
+  border: 1px solid var(--edex-border);
+}
+
+.powerFill {
+  height: 100%;
+  background: var(--edex-green);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--edex-green) 65%, transparent);
+}
+
+.signalRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid var(--edex-border);
+  padding-top: 4px;
+}
+
+.signalKey {
+  color: var(--edex-dim);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.signalValue {
+  color: var(--edex-green);
+  flex: none;
+  font-size: 10px;
+}
+
+.signalTrack {
+  flex: 1;
+  height: 6px;
+  background: color-mix(in srgb, var(--edex-border) 40%, transparent);
+  border: 1px solid var(--edex-border);
+}
+
+.signalFill {
+  height: 100%;
+  background: var(--edex-cyan);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--edex-cyan) 55%, transparent);
+}
+
+.defense {
+  border-top: 1px solid var(--edex-border);
+  padding-top: 6px;
+}
+
+.defenseTitle {
+  display: block;
+  color: var(--edex-dim);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.defenseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.defBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  background: color-mix(in srgb, var(--edex-border) 25%, transparent);
+  border: 1px solid var(--edex-border);
+  color: var(--edex-green);
+  cursor: pointer;
+  font-family: var(--edex-font);
+  transition: all 0.2s;
+}
+
+.defBtn:hover {
+  border-color: var(--edex-green);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--edex-green) 35%, transparent);
+}
+
+.defBtnActive {
+  background: color-mix(in srgb, var(--edex-green) 18%, transparent);
+  border-color: var(--edex-green);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--edex-green) 50%, transparent);
+}
+
+.defBtnIcon {
+  font-size: 14px;
+}
+
+.defBtnLabel {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--edex-dim);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--edex-border);
+  padding-top: 4px;
+  color: var(--edex-dim);
+}
+
+.footValue {
+  color: var(--edex-green);
+}
