@@ -18,7 +18,7 @@ const RIGHT_WIDGETS: RightWidgetSlot[] = [
   { id: 'network-status', title: 'POWER CORE', Component: PowerCoreWidget },
   // The featured widget (the reference's radar scan disc) replaces the
   // WORLD VIEW globe slot; compact padding keeps the square disc full.
-  { id: 'globe', title: 'RADAR', compact: true, Component: RadarWidget },
+  { id: 'radar', title: 'RADAR', compact: true, Component: RadarWidget },
   // Flex-fills the bar's leftover height (screen − bottom panel − other sections).
   { id: 'traffic', title: 'TRAFFIC', fill: true, Component: TrafficWidget },
 ]

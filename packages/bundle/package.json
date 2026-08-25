@@ -1,5 +1,5 @@
 {
-  "name": "@danielng23/dsh-edex-ui",
+  "name": "@danielng23/dsh-edex-jarvis-ui",
   "description": "eDEX-UI style shell over the web surface: system telemetry left bar, network/world-view right bar, filesystem browser bottom-left, original UI centered",
   "version": "0.1.0",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ph4310822/dsh-edex-ui.git",
+    "url": "git+https://github.com/ph4310822/dsh-edex-jarvis-ui.git",
     "directory": "packages/bundle"
   },
   "type": "module",
@@ -20,9 +20,9 @@
     "cordis.patch.yml"
   ],
   "dependencies": {
-    "@danielng23/dsh-client-ui-edex": "file:../ui-edex",
-    "@danielng23/dsh-client-ui-theme-terminal": "file:../ui-theme-terminal",
-    "@danielng23/dsh-host-system-metrics": "file:../host/system-metrics"
+    "@danielng23/dsh-jarvis-client-ui-edex": "^0.1.0",
+    "@danielng23/dsh-jarvis-client-ui-theme-terminal": "^0.1.0",
+    "@danielng23/dsh-jarvis-host-system-metrics": "^0.1.0"
   },
   "license": "MIT"
 }

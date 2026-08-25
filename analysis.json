@@ -106,7 +106,7 @@
     "featured": {
       "reference": "RADAR",
       "name": "RADAR",
-      "slot": "globe",
+      "slot": "radar",
       "note": "Circular scan disc with dashed outer ring, concentric rings, crosshair, CORE ACTIVE core module — replaces WORLD VIEW globe slot in RightBar.tsx"
     }
   }
