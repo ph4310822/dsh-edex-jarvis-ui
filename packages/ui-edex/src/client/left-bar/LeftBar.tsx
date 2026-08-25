@@ -1,24 +1,25 @@
 /**
- * Left bar: a vertical stack of swappable system widgets — info
- * (clock/specs), CPU telemetry, and top processes. The composition lives in
- * the LEFT_WIDGETS registry below: add, remove, or reorder a widget by
- * editing one line (its implementation lives in its own folder under
- * widgets/), and every section shares the same chrome via WidgetSection.
+ * Left bar: a vertical stack of swappable system widgets — VITAL SIGNS
+ * (bio HUD), RT-MONITOR (resource gauges), and RT-LOG (event log). The
+ * composition lives in the LEFT_WIDGETS registry below: add, remove, or
+ * reorder a widget by editing one line (its implementation lives in its own
+ * folder under widgets/), and every section shares the same chrome via
+ * WidgetSection.
  */
 import type { LeftWidgetHooks, LeftWidgetSlot } from '../widgets/types.ts'
 import { WidgetSection } from '../widgets/WidgetSection.tsx'
-import { CpuWidget } from './widgets/CpuWidget.tsx'
-import { InfoWidget } from './widgets/InfoWidget.tsx'
-import { ProcessWidget } from './widgets/ProcessWidget.tsx'
+import { VitalsWidget } from './widgets/VitalsWidget.tsx'
+import { RtMonitorWidget } from './widgets/RtMonitorWidget.tsx'
+import { RtLogWidget } from './widgets/RtLogWidget.tsx'
 import css from './LeftBar.module.css'
 
 /** The left panel's widget composition (top to bottom). */
 const LEFT_WIDGETS: LeftWidgetSlot[] = [
-  { id: 'info', Component: InfoWidget },
-  { id: 'cpu', title: 'CPU', Component: CpuWidget },
-  // Flex-fills the leftover bar height so the table runs into the loadavg
+  { id: 'info', title: 'VITAL SIGNS', Component: VitalsWidget },
+  { id: 'cpu', title: 'RT-MONITOR', Component: RtMonitorWidget },
+  // Flex-fills the leftover bar height so the log runs into the loadavg
   // footer the widget itself renders.
-  { id: 'processes', title: 'PROCESSES', fill: true, Component: ProcessWidget },
+  { id: 'processes', title: 'RT-LOG', fill: true, Component: RtLogWidget },
 ]
 
 /** The left column content (rendered inside the eDEX shell's left bar). */

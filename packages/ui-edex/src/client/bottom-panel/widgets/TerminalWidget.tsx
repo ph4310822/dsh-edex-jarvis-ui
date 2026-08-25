@@ -17,7 +17,7 @@ interface Line {
 }
 
 const WELCOME: readonly Line[] = [
-  { kind: 'info', text: 'ARIS shell — commands run on this machine (sh -c).' },
+  { kind: 'info', text: 'JARVIS console — commands run on this machine (sh -c).' },
   { kind: 'info', text: 'help for builtins · ↑/↓ history · clear to reset' },
 ]
 
