@@ -40,6 +40,13 @@
   background: color-mix(in srgb, var(--edex-green) 7%, transparent);
 }
 
+/* Active item indicator: the selected tree item carries a cyan left accent
+   bar with a soft glow, per borderFeatures.activeIndicators. */
+:global([data-slot="sidebar.workspaces"][data-slot="sidebar.workspaces"] [role="treeitem"][aria-selected="true"]) {
+  box-shadow: inset 2px 0 0 var(--edex-green), inset 0 0 8px color-mix(in srgb, var(--edex-green) 18%, transparent);
+  background: color-mix(in srgb, var(--edex-green) 10%, transparent);
+}
+
 /* The shell injects a fullscreen toggle into the header's action cluster
    (the [class*="headerActions"] row holding view-options + add-workspace).
    The stock cluster caps at max-width: 60px — exactly two 28px icons + gap —
