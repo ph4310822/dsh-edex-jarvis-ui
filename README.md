@@ -5,7 +5,7 @@ for the DSH web GUI themed after a JARVIS dashboard reference: electric cyan
 (`#1ac7e2`) on near-black, thin 1px cyan card rectangles with subtle glow, and
 a JARVIS header strip. The original UI stays centered and fully interactive.
 
-![dsh-edex-jarvis-ui screenshot](screenshot.png)
+![dsh-edex-jarvis-ui screenshot](packages/bundle/assets/screenshot.png)
 
 ## Features
 

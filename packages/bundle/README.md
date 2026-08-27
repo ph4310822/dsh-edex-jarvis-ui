@@ -5,7 +5,7 @@ DSH web GUI. Adds a classic eDEX-UI layout: system telemetry left bar, world-map
 right bar, filesystem browser, and a terminal-styled composer input — all wrapped
 around the original UI.
 
-![dsh-edex-ui screenshot](screenshot.png)
+![dsh-edex-jarvis-ui screenshot](assets/screenshot.png)
 
 ## Features
 
